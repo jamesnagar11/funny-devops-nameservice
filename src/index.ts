@@ -1,0 +1,32 @@
+import express from 'express';
+import { map } from './lib/utils.js';
+
+const app = express();
+
+const PORT = 8000;
+
+app.use(express.json());
+
+app.get('/', (req, res) => {
+    res.send('welcome to name service')
+})
+app.get('/put', (req, res) => {
+    const { key, value } = req.query;
+    if(!key || !value) {
+        res.send('Invalid options');
+    }
+    map.set(key, value);
+    res.send('saved your key-pair');
+})
+
+app.get('/get/:keyId', (req, res) => {
+    const { keyId } = req.params;
+    if(!keyId) {
+        res.send(`Key doesn't exist`);
+    }
+    else {
+        res.json({value: map.get(keyId)});
+    }
+})
+
+app.listen(PORT, () => console.log(`Started running on port : ${PORT}`))
