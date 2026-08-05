@@ -11,5 +11,5 @@ jobs:
         steps:
             - run: |
                 echo ${{secrets.SSH_PRIVATE_KEY}} &> ~/ssh_key
-                
+                ls /home/runner
                 ssh -i ~/ssh_key ubuntu@16.171.150.205 -t "cd funny-devops-nameservice && git pull origin main && npm install && npm run build && pm2 restart name-service"
