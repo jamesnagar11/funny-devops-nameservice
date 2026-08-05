@@ -11,8 +11,7 @@ jobs:
         steps:
             - run: |
                 echo "${{secrets.SSH_PRIVATE_KEY}}" &> ~/ssh_key
-                ls /home/runner
-                ls ~/
+                chmod 700 ~/ssh_key
                 mkdir -p /home/runner/.ssh
                 touch /home/runner/.ssh/known_hosts
                 echo "${{secrets.KNOWN_HOSTS}}" &> /home/runner/.ssh/known_hosts
