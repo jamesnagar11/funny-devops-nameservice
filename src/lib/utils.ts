@@ -1,4 +1,5 @@
 import { Keypair, PublicKey } from "@solana/web3.js";
+import bs58 from 'bs58';
 
 export class UserKeyPair {
     private pubkey: PublicKey;
@@ -13,7 +14,7 @@ export class UserKeyPair {
         return this.pubkey.toBase58();
     }
     getSecretKey(): string {
-        return this.secretkey.toBase64();
+        return bs58.encode(this.secretkey);
     }
 }
 
