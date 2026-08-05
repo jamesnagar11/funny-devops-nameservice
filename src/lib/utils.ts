@@ -21,9 +21,7 @@ export const map = new Map();
 
 
 export const getKeyPairs = (): UserKeyPair => {
-    const keypair = Keypair.generate();
-    // console.log(keypair.publicKey.toBase58(), keypair.secretKey.toBase64());
-    
+    const keypair = Keypair.generate();    
     const obj: UserKeyPair = new UserKeyPair(keypair.publicKey, keypair.secretKey);
     return obj;
 }
