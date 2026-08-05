@@ -1,5 +1,5 @@
 import express from 'express';
-import { map } from './lib/utils.js';
+import { getKeyPairs, map, UserKeyPair } from './lib/utils.js';
 
 const app = express();
 
@@ -27,6 +27,11 @@ app.get('/get/:keyId', (req, res) => {
     else {
         res.json({value: map.get(keyId)});
     }
+})
+
+app.get('/genkey', async(req, res) => {
+    const obj: UserKeyPair = getKeyPairs();
+    res.json({PublicKey: obj.getPublicKey(), PrivateKey: obj.getSecretKey()});
 })
 
 app.listen(PORT, () => console.log(`Started running on port : ${PORT}`))
