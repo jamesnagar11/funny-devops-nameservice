@@ -1,0 +1,15 @@
+name: "Github Action to deploy to Staging"
+run-name: ${{github.actor}} is testing out github actions
+on:
+    push:
+        branches: [ main ]
+
+jobs:
+    redeploy:
+        runs-on: ubuntu-latest
+        name: Deploying everything to staging cluster
+        steps:
+            - run: |
+                echo ${{secrets.SSH_PRIVATE_KEY}} &> ~/ssh_key
+                
+                ssh -i ~/ssh_key ubuntu@16.171.150.205 -t "cd funny-devops-nameservice && git pull origin main && npm install && npm run build && pm2 restart name-service"
