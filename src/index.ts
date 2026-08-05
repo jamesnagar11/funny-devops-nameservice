@@ -1,5 +1,6 @@
 import express from 'express';
 import { getKeyPairs, map, UserKeyPair } from './lib/utils.js';
+import { Player } from './lib/schema.js';
 
 const app = express();
 
@@ -32,6 +33,21 @@ app.get('/get/:keyId', (req, res) => {
 app.get('/genkey', async(req, res) => {
     const obj: UserKeyPair = getKeyPairs();
     res.json({PublicKey: obj.getPublicKey(), PrivateKey: obj.getSecretKey()});
+})
+
+app.post('/hitme', async(req, res) => {
+    try {
+        const body = req.body;
+        const result = Player.safeParse(body);
+        if(result.success) {
+            res.json({success: true, message: 'Registered', body: result.data});
+        }
+        else {
+            res.json({success: false, message: "invalid paramters"});
+        }
+    } catch (error) {
+        res.json({success: false, message: 'Internal Server Error'});
+    }
 })
 
 app.listen(PORT, () => console.log(`Started running on port : ${PORT}`))
